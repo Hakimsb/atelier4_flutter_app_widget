@@ -13,6 +13,7 @@ class MyWidget extends StatefulWidget {
 
 class _MyWidgetState extends State<MyWidget> {
   int compteur = 0;
+  
   @override
 
   Widget build(BuildContext context) {
@@ -24,17 +25,25 @@ class _MyWidgetState extends State<MyWidget> {
             children: [
               Text("Atelier 4 - statefulwidget - hakim_sebai"),
               Text("La valeur du compteur est : $compteur"),
-              ElevatedButton(
-                onPressed: () {
-                 setState(() {
-                  compteur++;
-                 });
-              },
-             child: Text("Incrémenter"),
-            ),
+              
+                 Row(
+                   mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+    
+              ElevatedButton(onPressed: () {setState(() { compteur--;}); },
+      child: Text("-"),),
+       SizedBox(width: 10), 
+              ElevatedButton(onPressed: () {setState(() {compteur = 0;});},
+      child: Text("Réinitialiser"),),
+       SizedBox(width: 10),
+              ElevatedButton(onPressed: () {setState(() {compteur++;});},
+      child: Text("+"),
+      ),
+    ],
+  ),
 
-
-            ],
+           ],
+           
           ),
 
         ),
